@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cultural Cities of Afghanistan</title>
+
+  <!-- Fonts (Sans for layout, Serif for city names) -->
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Noto+Serif:wght@600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ====== Color Theme (green + warm accent) ====== */
+    :root{
+      --brown:#1b5e20;   /* deep green (main) */
+      --gold:#66bb6a;    /* light green (accent) */
+      --beige:#e8f5e9;   /* very light green background */
+      --cream:#f1f8e9;   /* soft cream-green */
+      --ink:#1b1b1b;     /* text color */
+      --card:#ffffff;    /* cards */
+    }
+
+    * { box-sizing: border-box; }
+    body{
+      margin:0;
+      font-family: "Roboto", Arial, sans-serif;
+      background: linear-gradient(135deg, var(--beige), var(--cream));
+      color: var(--ink);
+    }
+
+    /* ====== Header + Nav ====== */
+    header{
+      background: linear-gradient(90deg, var(--brown), var(--gold));
+      color:#fff;
+      padding: 28px 18px;
+      text-align:center;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    header h1{
+      margin: 0 0 8px 0;
+      font-family: "Noto Serif", serif;
+      letter-spacing: .5px;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(-10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .subtitle{
+      margin: 0 0 14px 0;
+      font-weight: 700;
+      animation: fadeSlide 1.6s ease-out;
+    }
+
+    nav a{
+      color:#fff;
+      text-decoration:none;
+      font-weight:700;
+      margin: 0 10px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      transition: background-color .25s ease, color .25s ease;
+    }
+    nav a:hover{
+      background: rgba(255,255,255,.20);
+      color: #0e2a12;
+    }
+
+    main{
+      max-width: 1050px;
+      margin: 0 auto;
+      padding: 18px;
+    }
+
+    section{
+      padding: 28px 0;
+    }
+
+    h2{
+      font-family: "Noto Serif", serif;
+      color: var(--brown);
+      margin: 0 0 14px 0;
+    }
+
+    .intro{
+      background: rgba(255,255,255,.75);
+      border: 2px solid rgba(102,187,106,.45);
+      border-radius: 14px;
+      padding: 16px;
+      line-height: 1.6;
+    }
+
+    /* ====== Cards / Grid ====== */
+    .featured-grid{
+      margin-top: 16px;
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .gallery-grid{
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+      margin-top: 10px;
+    }
+
+    .card{
+      background: var(--card);
+      border-radius: 16px;
+      padding: 16px;
+      border: 2px solid rgba(27,94,32,.18);
+      box-shadow: 0 10px 18px rgba(0,0,0,.06);
+      transition: transform .25s ease, box-shadow .25s ease, background-color .25s ease;
+    }
+
+    .card:hover{
+      transform: translateY(-6px) scale(1.02);
+      box-shadow: 0 16px 26px rgba(0,0,0,.12);
+      background: rgba(102,187,106,.10);
+    }
+
+    .city-name{
+      font-family: "Noto Serif", serif;
+      color: var(--brown);
+      margin: 0 0 8px 0;
+    }
+
+    /* ✅ IMPORTANT: Images visible */
+    .city-img{
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 10px;
+      display: block;
+      border: 2px solid rgba(27,94,32,.15);
+      background: #f7f7f7;
+    }
+
+    .reveal{
+      opacity: .9;
+      transition: opacity .25s ease;
+    }
+    .card:hover .reveal{
+      opacity: 1;
+    }
+
+    /* ====== City of the Day ====== */
+    .city-day{
+      display:flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: stretch;
+      background: linear-gradient(135deg, rgba(102,187,106,.25), rgba(27,94,32,.15));
+      border-radius: 18px;
+      padding: 16px;
+      border: 2px solid rgba(27,94,32,.18);
+      transition: background-color .35s ease, transform .25s ease;
+    }
+
+    .city-day:hover{
+      transform: translateY(-3px);
+      background: linear-gradient(135deg, rgba(102,187,106,.35), rgba(27,94,32,.22));
+    }
+
+    .city-day .big-box{
+      flex: 1 1 280px;
+      min-height: 210px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2px solid rgba(255,255,255,.35);
+      background: rgba(255,255,255,.3);
+    }
+
+    .city-day .big-box img{
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display:block;
+    }
+
+    .city-day .details{
+      flex: 1 1 280px;
+      background: rgba(255,255,255,.80);
+      border-radius: 16px;
+      padding: 14px;
+      border: 2px solid rgba(102,187,106,.30);
+    }
+
+    .details ul{
+      margin: 10px 0 0 18px;
+      line-height: 1.6;
+    }
+
+    /* ====== Submit Form ====== */
+    .form-wrap{
+      background: rgba(255,255,255,.85);
+      border-radius: 16px;
+      padding: 16px;
+      border: 2px solid rgba(102,187,106,.30);
+      max-width: 520px;
+    }
+
+    form{
+      display:grid;
+      gap: 12px;
+    }
+
+    label{
+      font-weight: 700;
+      color: var(--brown);
+    }
+
+    input, textarea{
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 2px solid rgba(27,94,32,.30);
+      font-family: inherit;
+      transition: border-color .25s ease, box-shadow .25s ease;
+    }
+
+    input:focus, textarea:focus{
+      border-color: var(--gold);
+      box-shadow: 0 0 0 4px rgba(102,187,106,.25);
+      outline: none;
+    }
+
+    button{
+      padding: 11px 14px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(90deg, var(--brown), var(--gold));
+      color: #fff;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform .2s ease, filter .2s ease;
+    }
+    button:hover{
+      transform: translateY(-2px);
+      filter: brightness(1.05);
+    }
+
+    footer{
+      text-align:center;
+      padding: 22px 12px;
+      color: #fff;
+      background: var(--brown);
+      margin-top: 18px;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>Cultural Cities of Afghanistan</h1>
+    <p class="subtitle">Discover tradition, stories, food, and art—one city at a time.</p>
+
+    <!-- ✅ Submit removed from top -->
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#city">City of the Day</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===== Home ===== -->
+    <section id="home">
+      <h2>Welcome</h2>
+      <div class="intro">
+        Afghanistan has many cities with unique cultural highlights—traditional food, clothes,
+        music, poetry, and local celebrations. This page shares a small cultural showcase to
+        celebrate that diversity.
+      </div>
+
+      <h2 style="margin-top:18px;">Featured Cities</h2>
+      <div class="featured-grid">
+        <div class="card">
+          <h3 class="city-name">Kabul</h3>
+          <!-- ✅ Use your real image file name -->
+          <img class="city-img" src="Kabul.jpg" alt="Darulaman Palace in Kabul under a blue sky">
+          <p class="reveal">A historic capital known for bustling markets, music, and classic Afghan dishes.</p>
+        </div>
+
+        <div class="card">
+          <h3 class="city-name">Herat</h3>
+
+          <img class="city-img" src="Herat.jpg" alt="Friday Mosque in Herat with tall minarets and courtyard">
+          <p class="reveal">Famous for poetry, art, and beautiful architecture with traditional tilework.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Gallery ===== -->
+    <section id="gallery">
+      <h2>City Gallery</h2>
+
+      <div class="gallery-grid">
+        <div class="card">
+          <h3 class="city-name">Badakhshan</h3>
+          <img class="city-img" src="Badakhshan.jpg" alt="Qala-Qazi in Faizabad, Badakhshan">
+          <p class="reveal">Mountain beauty and rich traditions in music and clothing.</p>
+        </div>
+
+        <div class="card">
+          <h3 class="city-name">Bamyan</h3>
+          <img class="city-img" src="Bamiyan.jpg" alt="Buddha of Bamiyan">
+          <p class="reveal">Famous for valleys, heritage sites, and breathtaking landscapes.</p>
+        </div>
+
+        <div class="card">
+          <h3 class="city-name">Ghazni</h3>
+          <img class="city-img" src="Ghazni.jpg" alt="Palace of Sultan Masud III in Ghazni">
+          <p class="reveal">Historic city known for ancient sites and cultural heritage.</p>
+        </div>
+
+        <div class="card">
+          <h3 class="city-name">Ghor</h3>
+          <img class="city-img" src="Ghor.jpg" alt="Minaret of Jam in Ghor">
+          <p class="reveal">Known for the famous Minaret of Jam and stunning valleys.</p>
+        </div>
+
+        <div class="card">
+          <h3 class="city-name">Mazar-e-Sharif</h3>
+          <img class="city-img" src="Mazar.jpg" alt="Blue Mosque in Mazar-e-Sharif">
+          <p class="reveal">Known for Nowruz celebrations and the Blue Mosque.</p>
+        </div>
+
+        <div class="card">
+          <h3 class="city-name">Jalalabad</h3>
+          <img class="city-img" src="Jalalabad.jpg" alt="Darunta Stupa in Jalalabad">
+          <p class="reveal">Known for warm climate, gardens, and local seasonal fruits.</p>
+        </div>
+
+        <!-- If you want to use these too (they are in your folder), keep them:
+             Farah.jpg -->
+        <div class="card">
+          <h3 class="city-name">Farah</h3>
+          <img class="city-img" src="Farah.jpg" alt="Cultural site in Farah">
+          <p class="reveal">A city with regional traditions and unique local heritage.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== City of the Day ===== -->
+    <section id="city">
+      <h2>City of the Day</h2>
+
+      <div class="city-day">
+        <div class="big-box" aria-hidden="true">
+          <!-- ✅ Reuse the Herat image here -->
+          <img src="Herat.jpg" alt="Friday Mosque in Herat">
+        </div>
+
+        <div class="details">
+          <h3 class="city-name" style="margin-top:0;">Herat</h3>
+          <ul>
+            <li>Celebrated for poetry, literature, and artistic traditions.</li>
+            <li>Known for beautiful tilework and cultural architecture.</li>
+            <li>Rich history with crafts and local cultural festivals.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    
+    <section id="submit">
+      <h2>Submit a City</h2>
+
+      <div class="form-wrap">
+        <form>
+          <div>
+            <label for="name">Name</label><br>
+            <input id="name" type="text" placeholder="Your name" required>
+          </div>
+
+          <div>
+            <label for="cityname">City Name</label><br>
+            <input id="cityname" type="text" placeholder="City name" required>
+          </div>
+
+          <div>
+            <label for="detail">Cultural Detail</label><br>
+            <textarea id="detail" rows="4" placeholder="Write one cultural fact..." required></textarea>
+          </div>
+
+          <button type="submit">Submit</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Cultural Cities of Afghanistan</p>
+  </footer>
+</body>
+</html>
